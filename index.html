@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Caballo de Fuerza</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="#" class="logo">
+                <svg width="44" height="38" viewBox="0 0 44 38" aria-hidden="true">
+                    <path fill="currentColor" fill-rule="evenodd" d="M1 22L5 14L13 8L12 1L20 5H29L24 8H35
+                          L43 14L30 12L42 20L30 17L38 27L27 21
+                          L31 31L22 24L21 36L12 32L18 19L10 20
+                          L5 26Z M9 14L15 13L16 10Z" />
+                </svg>
+
+                CABALLO DE FUERZA
+            </a>
+
+            <nav class="navigation" id="navigation">
+                <a href="#training">Тренировки</a>
+                <a href="#application">Приложение</a>
+                <a href="#faq">Вопросы</a>
+                <a href="#download" class="mobile-download">
+                    Скачать
+                </a>
+            </nav>
+
+            <a href="#download" class="button header-button">
+                Скачать <span>↗</span>
+            </a>
+
+            <button class="burger" aria-label="Открыть меню" aria-controls="navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Главный экран -->
+
+        <section class="hero">
+            <div class="container hero-content">
+
+                <div class="hero-image">
+
+                    <img src="assets/sprint.jpg" alt="Спортсмен во время тренировки">
+
+                    <div class="pulse-card">
+                    
+                        <div class="pulse-title">
+                            <span class="heart">♥</span>
+                            <p>Пульс</p>
+                        </div>
+                    
+                        <div class="pulse-info">
+                            <strong id="pulse-value">148</strong>
+                            <small>уд/мин</small>
+                        </div>
+                    
+                        <svg class="pulse-graph" viewBox="0 0 100 50" aria-hidden="true">
+                    
+                            <g class="pulse-line">
+                    
+                                <path d="M0 25
+                                         H15 L22 18 L28 32
+                                         L36 4 L44 46 L52 17
+                                         L60 25 H100
+                                         H115 L122 18 L128 32
+                                         L136 4 L144 46 L152 17
+                                         L160 25 H200" />
+                    
+                            </g>
+                    
+                        </svg>
+                    
+                    </div>
+
+                </div>
+
+                <div class="hero-text">
+
+                    <p class="section-label">
+                        Фитнес-приложение
+                    </p>
+
+                    <h1>
+                        Твоя сила.
+                        <br>
+                        <span>Твой темп.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Собери план тренировок для дома или зала,
+                        записывай подходы и следи за прогрессом.
+                    </p>
+
+                    <a href="#download" class="button hero-button">
+                        Скачать приложение
+                        <span>↗</span>
+                    </a>
+
+                    <p class="platform">
+                        Для iOS и Android
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Направления тренировок -->
+
+        <section class="training" id="training">
+            <div class="container">
+
+                <p class="section-label">
+                    Программы
+                </p>
+
+                <h2>Выбери направление</h2>
+
+                <div class="training-cards">
+
+                    <button class="training-card strength" data-training="strength">
+
+                        <span class="card-number">01</span>
+
+                        <span class="card-content">
+                            <strong>Силовые</strong>
+                            <small>Гантели • 35 мин</small>
+                        </span>
+
+                        <span class="card-arrow">↗</span>
+
+                    </button>
+
+                    <button class="training-card boxing" data-training="boxing">
+
+                        <span class="card-number">02</span>
+
+                        <span class="card-content">
+                            <strong>Бокс</strong>
+                            <small>Без инвентаря • 20 мин</small>
+                        </span>
+
+                        <span class="card-arrow">↗</span>
+
+                    </button>
+
+                    <button class="training-card stretch" data-training="stretch">
+
+                        <span class="card-number">03</span>
+
+                        <span class="card-content">
+                            <strong>Растяжка</strong>
+                            <small>Коврик • 15 мин</small>
+                        </span>
+
+                        <span class="card-arrow">↗</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Возможности приложения -->
+
+        <section class="application" id="application">
+
+            <div class="container application-content">
+
+                <div class="application-text">
+
+                    <p class="section-label">
+                        В приложении
+                    </p>
+
+                    <h2>
+                        Тренировки
+                        <br>
+                        по плану
+                    </h2>
+
+                    <div class="advantages">
+
+                        <div class="advantage">
+                            <span>01</span>
+
+                            <div>
+                                <h3>Личный план</h3>
+
+                                <p>
+                                    Выбери цель, дни занятий
+                                    и инвентарь.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="advantage">
+                            <span>02</span>
+
+                            <div>
+                                <h3>Дневник подходов</h3>
+
+                                <p>
+                                    Записывай вес и повторы
+                                    после подхода.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="advantage">
+                            <span>03</span>
+
+                            <div>
+                                <h3>Статистика</h3>
+
+                                <p>
+                                    Сравнивай нагрузку
+                                    по неделям.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Макет телефона -->
+
+                <div class="phone-wrapper">
+
+                    <div class="phone">
+
+                        <div class="phone-status">
+                            <span>9:41</span>
+                            <div class="camera"></div>
+                            <span>▮▮▮</span>
+                        </div>
+
+                        <div class="phone-header">
+                            <h3>Моя неделя</h3>
+                            <div class="avatar">В</div>
+                        </div>
+
+                        <div class="calendar">
+
+                            <div>
+                                Пн
+                                <span>12</span>
+                            </div>
+
+                            <div>
+                                Вт
+                                <span>13</span>
+                            </div>
+
+                            <div>
+                                Ср
+                                <span class="active-day">14</span>
+                            </div>
+
+                            <div>
+                                Чт
+                                <span>15</span>
+                            </div>
+
+                            <div>
+                                Пт
+                                <span>16</span>
+                            </div>
+
+                            <div>
+                                Сб
+                                <span>17</span>
+                            </div>
+
+                            <div>
+                                Вс
+                                <span>18</span>
+                            </div>
+
+                        </div>
+
+                        <div class="workout">
+
+                            <p>Сегодня</p>
+
+                            <h3>Сила ног</h3>
+
+                            <small>
+                                35 мин • 6 упражнений
+                            </small>
+
+                            <div class="play-icon">▶</div>
+
+                        </div>
+
+                        <div class="statistics">
+
+                            <div class="statistics-header">
+                                <strong>Активность</strong>
+                                <span>125 мин</span>
+                            </div>
+
+                            <div class="chart">
+
+                                <div class="chart-column">
+                                    <div class="bar"></div>
+                                    Пн
+                                </div>
+
+                                <div class="chart-column">
+                                    <div class="bar"></div>
+                                    Вт
+                                </div>
+
+                                <div class="chart-column">
+                                    <div class="bar"></div>
+                                    Ср
+                                </div>
+
+                                <div class="chart-column">
+                                    <div class="bar"></div>
+                                    Чт
+                                </div>
+
+                                <div class="chart-column">
+                                    <div class="bar"></div>
+                                    Пт
+                                </div>
+
+                                <div class="chart-column">
+                                    <div class="bar"></div>
+                                    Сб
+                                </div>
+
+                                <div class="chart-column">
+                                    <div class="bar"></div>
+                                    Вс
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="phone-line"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Частые вопросы -->
+
+        <section class="faq" id="faq">
+
+            <div class="container faq-content">
+
+                <div class="faq-title">
+
+                    <p class="section-label">
+                        FAQ
+                    </p>
+
+                    <h2>Частые вопросы</h2>
+
+                </div>
+
+                <div class="faq-list">
+
+                    <details class="faq-item" open>
+
+                        <summary>
+                            Можно заниматься дома?
+                        </summary>
+
+                        <p>
+                            Да. В фильтре «Инвентарь» выбери
+                            «Без оборудования». Приложение
+                            покажет упражнения с собственным весом.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Как изменить расписание?
+                        </summary>
+
+                        <p>
+                            Открой раздел «Моя неделя»,
+                            выбери тренировку и перенеси её
+                            на удобный день.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Где смотреть результаты?
+                        </summary>
+
+                        <p>
+                            В разделе «Статистика» доступна
+                            информация о продолжительности
+                            тренировок и твоём прогрессе.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Какие телефоны подходят?
+                        </summary>
+
+                        <p>
+                            Приложение разработано для
+                            смартфонов на iOS и Android.
+                        </p>
+
+                    </details>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Скачивание приложения -->
+
+        <section class="download" id="download">
+
+            <div class="container download-content">
+
+                <div class="download-text">
+
+                    <h2>Начни сегодня</h2>
+
+                    <p>
+                        Выбери первую тренировку
+                        в Caballo de Fuerza.
+                    </p>
+
+                </div>
+
+                <div class="download-buttons">
+
+                    <button class="button store-button" data-store="ios">
+                        App Store
+                        <span>↗</span>
+                    </button>
+
+                    <button class="button store-button" data-store="android">
+                        Google Play
+                        <span>↗</span>
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="#" class="logo">
+
+                <svg width="44" height="38" viewBox="0 0 44 38" aria-hidden="true">
+                    <path fill="currentColor" fill-rule="evenodd" d="M1 22L5 14L13 8L12 1L20 5H29L24 8H35
+                          L43 14L30 12L42 20L30 17L38 27L27 21
+                          L31 31L22 24L21 36L12 32L18 19L10 20
+                          L5 26Z M9 14L15 13L16 10Z" />
+                </svg>
+
+                CABALLO DE FUERZA
+
+            </a>
+
+            <button class="privacy-button">
+                Политика конфиденциальности
+            </button>
+
+            <p>© 2026 Caballo de Fuerza</p>
+
+        </div>
+
+    </footer>
+
+    <!-- Модальное окно -->
+
+    <dialog class="modal" aria-labelledby="modal-title">
+
+        <button class="modal-close" aria-label="Закрыть">
+            ×
+        </button>
+
+        <h2 id="modal-title"></h2>
+
+        <p id="modal-description"></p>
+
+        <a href="#download" class="button modal-button">
+            Скачать приложение
+            <span>↗</span>
+        </a>
+
+    </dialog>
+
+</body>
+
+</html>

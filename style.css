@@ -1,0 +1,1810 @@
+/* =========================================
+   ПОДКЛЮЧЕНИЕ ШРИФТОВ
+========================================= */
+
+@font-face {
+    font-family: "Inter";
+    src: url("assets/Inter_400Regular.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("assets/Inter_700Bold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Oswald";
+    src: url("assets/Oswald_700Bold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+
+
+/* =========================================
+   ПЕРЕМЕННЫЕ
+========================================= */
+
+:root {
+    --background: #101112;
+    --accent: #c0ff3d;
+    --white: #f6f6f2;
+    --gray: #b9bbbd;
+    --dark-gray: #222426;
+    --border: #363839;
+    --light: #edeee9;
+
+    --font-main: "Inter", sans-serif;
+    --font-title: "Oswald", sans-serif;
+
+    --transition: 0.3s ease;
+}
+
+
+/* =========================================
+   ОБНУЛЕНИЕ СТИЛЕЙ
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--white);
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid #639dfb;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   ОБЩИЕ СТИЛИ
+========================================= */
+
+.container {
+    width: 89%;
+    max-width: 1264px;
+    margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    line-height: 1.12;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: clamp(26px, 8.5vw, 46px);
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+
+    color: var(--accent);
+}
+
+.section-label::before {
+    content: "";
+
+    display: block;
+    width: 20px;
+    height: 12px;
+
+    background: repeating-linear-gradient(90deg,
+            currentColor 0 5px,
+            transparent 5px 7px);
+
+    transform: skew(-25deg);
+}
+
+.button {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 56px;
+    padding: 0 22px;
+
+    background-color: var(--accent);
+    color: var(--background);
+
+    border-radius: 50px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.button span {
+    font-size: 24px;
+    font-weight: 400;
+    transition: var(--transition);
+}
+
+.button:hover {
+    background-color: var(--white);
+    transform: translateY(-3px);
+}
+
+.button:hover span {
+    transform: translate(3px, -3px);
+}
+
+
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ — MOBILE FIRST
+========================================= */
+
+
+/* Шапка сайта */
+
+.header {
+    position: relative;
+    z-index: 10;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 68px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-family: var(--font-title);
+    font-size: 19px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.logo svg {
+    width: 40px;
+    height: 38px;
+    color: var(--accent);
+}
+
+.header-button {
+    display: none;
+}
+
+
+/* Навигация */
+
+.navigation {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 5.5%;
+
+    width: 89%;
+    padding: 20px;
+
+    background-color: var(--dark-gray);
+    border-radius: 0 0 15px 15px;
+}
+
+.navigation.active {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.navigation a {
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.navigation a:hover {
+    color: var(--accent);
+}
+
+
+/* Бургер-меню */
+
+.burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    width: 44px;
+    height: 44px;
+}
+
+.burger span {
+    width: 29px;
+    height: 2px;
+
+    background-color: var(--white);
+    transition: var(--transition);
+}
+
+.burger.active span:first-child {
+    transform: translateY(4.5px) rotate(45deg);
+}
+
+.burger.active span:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
+}
+
+
+/* =========================================
+   ГЛАВНЫЙ ЭКРАН
+========================================= */
+
+.hero {
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    padding-bottom: 30px;
+}
+
+.hero-image {
+    position: relative;
+
+    width: 112.36%;
+    margin-left: -6.18%;
+    margin-bottom: -20vw;
+
+    aspect-ratio: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    mask-image: linear-gradient(to bottom,
+            transparent,
+            black 15%,
+            black 60%,
+            transparent 100%);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text h1 {
+    font-size: clamp(50px, 17vw, 96px);
+    line-height: 1.16;
+    letter-spacing: -1px;
+}
+
+.hero-text h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 460px;
+    margin: 24px 0 26px;
+
+    color: #d6d7d6;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.hero-button {
+    width: 100%;
+}
+
+.platform {
+    margin-top: 12px;
+
+    text-align: center;
+    font-size: 13px;
+
+    color: var(--gray);
+}
+
+
+/* Карточка пульса */
+
+.pulse-card {
+    position: absolute;
+    right: 6%;
+    bottom: 30%;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    background-color: rgba(29, 31, 32, 0.95);
+    border-radius: 30px;
+}
+
+.pulse-title span {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.pulse-title p {
+    display: none;
+}
+
+.pulse-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pulse-info strong {
+    font-size: 19px;
+}
+
+.pulse-info small {
+    color: var(--gray);
+    font-size: 10px;
+}
+
+.pulse-graph {
+    display: none;
+}
+
+
+/* =========================================
+   ТРЕНИРОВКИ
+========================================= */
+
+.training .container {
+    padding: 35px 0 56px;
+
+    border-top: 1px solid var(--border);
+}
+
+.training-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+
+    margin-top: 30px;
+}
+
+.training-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 100%;
+    height: clamp(290px, 83vw, 460px);
+
+    padding: 22px;
+
+    text-align: left;
+    border-radius: 20px;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.training-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image: url("assets/training.jpg");
+    background-size: 300% auto;
+    background-repeat: no-repeat;
+    background-position: var(--position) 10%;
+
+    transition: transform 0.5s ease;
+}
+
+.training-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(to bottom,
+            transparent 35%,
+            rgba(0, 0, 0, 0.95));
+}
+
+.strength {
+    --position: 0%;
+}
+
+.boxing {
+    --position: 50%;
+}
+
+.stretch {
+    --position: 100%;
+}
+
+.training-card:hover::before {
+    transform: scale(1.07);
+}
+
+.card-number {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-content strong {
+    font-family: var(--font-title);
+    font-size: 36px;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.card-content small {
+    font-size: 14px;
+    color: #e1e2e0;
+}
+
+.card-arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background-color: var(--accent);
+    color: var(--background);
+
+    font-size: 25px;
+    border-radius: 50%;
+
+    transition: var(--transition);
+}
+
+.training-card:hover .card-arrow {
+    background-color: var(--white);
+    transform: rotate(45deg);
+}
+
+
+/* =========================================
+   ВОЗМОЖНОСТИ ПРИЛОЖЕНИЯ
+========================================= */
+
+.application {
+    padding: 48px 0;
+
+    background-color: var(--light);
+    color: var(--background);
+}
+
+.application-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 35px;
+}
+
+.application .section-label {
+    color: var(--background);
+}
+
+.application h2 {
+    font-size: clamp(36px, 11vw, 54px);
+}
+
+.advantages {
+    margin-top: 30px;
+}
+
+.advantage {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 17px 0;
+
+    border-top: 1px solid #c7cac2;
+}
+
+.advantage>span {
+    color: #676c64;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.advantage h3 {
+    margin-bottom: 7px;
+
+    font-family: var(--font-main);
+    font-size: 19px;
+
+    text-transform: none;
+}
+
+.advantage p {
+    color: #52574e;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   МАКЕТ ТЕЛЕФОНА
+========================================= */
+
+.phone-wrapper {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px 0;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.phone-wrapper::before {
+    content: "";
+
+    position: absolute;
+    inset: 12% -40%;
+    z-index: -1;
+
+    background: repeating-linear-gradient(90deg,
+            var(--accent) 0 150px,
+            transparent 150px 175px);
+
+    transform: skew(-24deg);
+}
+
+.phone {
+    width: 100%;
+    max-width: 302px;
+
+    padding: 14px 16px;
+
+    background-color: var(--background);
+    color: var(--white);
+
+    border: 7px solid #080909;
+    border-radius: 40px;
+
+    box-shadow: 0 0 0 4px #383b39;
+}
+
+.phone-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 5px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.camera {
+    width: 80px;
+    height: 20px;
+
+    background-color: black;
+    border-radius: 20px;
+}
+
+.phone-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 22px 0;
+}
+
+.phone-header h3 {
+    font-size: 27px;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    background-color: var(--accent);
+    color: var(--background);
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* Календарь */
+
+.calendar {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 10px;
+    text-align: center;
+
+    color: var(--gray);
+}
+
+.calendar div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar span {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    background-color: var(--dark-gray);
+    color: var(--white);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.calendar .active-day {
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+
+/* Карточка тренировки */
+
+.workout {
+    position: relative;
+
+    margin-top: 18px;
+    padding: 16px;
+
+    background-color: var(--accent);
+    color: var(--background);
+
+    border-radius: 17px;
+}
+
+.workout p {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.workout h3 {
+    margin: 8px 0 22px;
+    font-size: 29px;
+}
+
+.workout small {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.play-icon {
+    position: absolute;
+    right: 15px;
+    top: 38px;
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    background-color: var(--background);
+    color: var(--accent);
+
+    border-radius: 50%;
+}
+
+
+/* Статистика */
+
+.statistics {
+    margin-top: 15px;
+    padding: 16px;
+
+    background-color: var(--dark-gray);
+    border-radius: 17px;
+}
+
+.statistics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 15px;
+}
+
+.statistics-header span {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.chart {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 16px;
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 10px;
+    color: var(--gray);
+}
+
+.bar {
+    width: 21px;
+    height: 65px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(to top,
+            var(--bar-color, white) var(--height, 30%),
+            var(--border) 0);
+}
+
+.chart-column:nth-child(1) {
+    --height: 30%;
+}
+
+.chart-column:nth-child(2) {
+    --height: 52%;
+}
+
+.chart-column:nth-child(3) {
+    --height: 29%;
+}
+
+.chart-column:nth-child(4) {
+    --height: 68%;
+}
+
+.chart-column:nth-child(5) {
+    --height: 46%;
+}
+
+.chart-column:nth-child(6) {
+    --height: 95%;
+    --bar-color: var(--accent);
+}
+
+.chart-column:nth-child(7) {
+    --height: 75%;
+}
+
+.phone-line {
+    width: 94px;
+    height: 4px;
+
+    margin: 24px auto 0;
+
+    background-color: white;
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   ЧАСТЫЕ ВОПРОСЫ
+========================================= */
+
+.faq {
+    padding: 48px 0;
+}
+
+.faq-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+.faq-item {
+    border-top: 1px solid var(--border);
+}
+
+.faq-item:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 17px 0;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    list-style: none;
+    cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+
+    color: var(--accent);
+    font-size: 26px;
+    font-weight: 400;
+
+    line-height: 1;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    padding-bottom: 20px;
+
+    font-size: 14px;
+    color: var(--gray);
+}
+
+
+/* =========================================
+   СКАЧИВАНИЕ ПРИЛОЖЕНИЯ
+========================================= */
+
+.download {
+    padding: 40px 0;
+
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+.download-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.download h2 {
+    font-size: clamp(34px, 10.7vw, 64px);
+}
+
+.download p {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.download-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.store-button {
+    flex: 1;
+
+    gap: 4px;
+    padding: 0 clamp(10px, 4vw, 22px);
+
+    font-size: clamp(13px, 3.8vw, 15px);
+
+    background-color: var(--background);
+    color: var(--white);
+}
+
+.store-button span {
+    color: var(--accent);
+}
+
+.store-button:hover {
+    background-color: #303030;
+}
+
+
+/* =========================================
+   ПОДВАЛ
+========================================= */
+
+.footer {
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.footer p,
+.privacy-button {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.privacy-button {
+    transition: var(--transition);
+}
+
+.privacy-button:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   МОДАЛЬНОЕ ОКНО
+========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+
+    width: 90%;
+    max-width: 440px;
+
+    margin: auto;
+    padding: 40px 25px;
+
+    background-color: var(--dark-gray);
+    color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+.modal-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+
+    width: 40px;
+    height: 40px;
+
+    font-size: 30px;
+}
+
+.modal h2 {
+    font-size: 30px;
+    overflow-wrap: anywhere;
+}
+
+.modal p {
+    margin-top: 20px;
+    color: var(--gray);
+}
+
+.modal-button {
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   ПЛАНШЕТ — ОТ 768 PX
+========================================= */
+
+@media (min-width: 768px) {
+
+    .container {
+        width: 90%;
+    }
+
+    h2 {
+        font-size: 45px;
+    }
+
+    /* Шапка */
+
+    .header-content {
+        min-height: 85px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .header-button {
+        display: inline-flex;
+
+        width: 154px;
+        min-height: 46px;
+
+        margin-left: auto;
+        margin-right: 20px;
+
+        font-size: 15px;
+    }
+
+    .navigation {
+        left: 5%;
+        width: 90%;
+    }
+
+    /* Главный экран */
+
+    .hero-content {
+        flex-direction: row;
+        align-items: center;
+
+        min-height: 535px;
+        padding: 68px 0;
+    }
+
+    .hero-text {
+        width: 48%;
+    }
+
+    .hero-text h1 {
+        font-size: 8.2vw;
+    }
+
+    .hero-image {
+        position: absolute;
+        top: 0;
+        right: -5.55%;
+
+        width: 58vw;
+        height: 100%;
+
+        margin: 0;
+        aspect-ratio: auto;
+    }
+
+    .hero-image img {
+        object-position: left center;
+
+        mask-image:
+            linear-gradient(to right,
+                transparent,
+                black 27%),
+            linear-gradient(to bottom,
+                transparent,
+                black 15%,
+                black 70%,
+                transparent);
+
+        mask-composite: intersect;
+    }
+
+    .hero-description {
+        margin: 25px 0 32px;
+        max-width: 95%;
+    }
+
+    .hero-button {
+        width: 249px;
+    }
+
+    .platform {
+        text-align: left;
+        margin-top: 16px;
+    }
+
+    /* Пульс */
+
+    .pulse-card {
+        display: block;
+
+        right: 9%;
+        bottom: 76px;
+
+        width: 188px;
+        height: 106px;
+
+        padding: 14px 18px;
+        border-radius: 18px;
+    }
+
+    .pulse-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .pulse-title p {
+        display: block;
+
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .pulse-info {
+        display: block;
+    }
+
+    .pulse-info strong {
+        display: block;
+        font-size: 35px;
+        line-height: 1.1;
+    }
+
+    .pulse-graph {
+        display: block;
+
+        position: absolute;
+        top: 40px;
+        right: 14px;
+    }
+
+    /* Тренировки */
+
+    .training .container {
+        padding: 46px 0 72px;
+    }
+
+    .training-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .training-card {
+        height: 42vw;
+        padding: 16px;
+    }
+
+    .card-content strong {
+        font-size: 3.4vw;
+    }
+
+    .card-content small {
+        font-size: 13px;
+    }
+
+    .card-arrow {
+        width: 34px;
+        height: 34px;
+
+        right: 14px;
+
+        font-size: 21px;
+    }
+
+    /* Приложение */
+
+    .application {
+        padding: 54px 0;
+    }
+
+    .application-content {
+        grid-template-columns: 46% 48%;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+    }
+
+    .phone-wrapper {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .application-text {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .application h2 {
+        font-size: 47px;
+    }
+
+    .advantages {
+        margin-top: 40px;
+    }
+
+    .advantage {
+        padding: 20px 0;
+    }
+
+    .advantage h3 {
+        font-size: 20px;
+    }
+
+    .advantage p {
+        font-size: 15px;
+    }
+
+    /* Вопросы */
+
+    .faq {
+        padding: 62px 0;
+    }
+
+    .faq-content {
+        gap: 30px;
+    }
+
+    .faq-title h2 {
+        font-size: 42px;
+    }
+
+    .faq-item summary {
+        font-size: 20px;
+    }
+
+    .faq-item p {
+        font-size: 16px;
+    }
+
+    /* Скачивание */
+
+    .download {
+        padding: 60px 0;
+    }
+
+    .download-content {
+        grid-template-columns: 1fr 43%;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .download h2 {
+        font-size: 48px;
+    }
+
+    .download p {
+        font-size: 15px;
+    }
+
+    .store-button {
+        padding: 0 16px;
+    }
+
+    /* Подвал */
+
+    .footer {
+        padding: 47px 0;
+    }
+
+    .footer-content {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+
+/* =========================================
+   КОМПЬЮТЕР — ОТ 1100 PX
+========================================= */
+
+@media (min-width: 1100px) {
+
+    .container {
+        width: 88%;
+        max-width: 1264px;
+    }
+
+    h2 {
+        font-size: 64px;
+    }
+
+    .section-label {
+        margin-bottom: 20px;
+    }
+
+    /* Шапка */
+
+    .header-content {
+        min-height: 100px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .logo svg {
+        width: 44px;
+    }
+
+    .burger {
+        display: none;
+    }
+
+    .navigation,
+    .navigation.active {
+        position: static;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: clamp(24px, 3.8vw, 56px);
+
+        width: auto;
+        padding: 0;
+
+        background: none;
+    }
+
+    .mobile-download {
+        display: none;
+    }
+
+    .header-button {
+        width: 177px;
+        margin: 0;
+    }
+
+    /* Главный экран */
+
+    .hero-content {
+        min-height: 710px;
+        padding: 95px 0 76px;
+    }
+
+    .hero-text h1 {
+        font-size: min(8.05vw, 116px);
+    }
+
+    .hero-description {
+        max-width: 480px;
+
+        margin: 31px 0 44px;
+
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .hero-image {
+        right: -6.8%;
+
+        width: min(60vw, 860px);
+        height: 100%;
+    }
+
+    .hero-image img {
+        object-position: left top;
+    }
+
+    .hero-button {
+        width: 273px;
+        min-height: 64px;
+
+        font-size: 17px;
+    }
+
+    .platform {
+        margin-top: 20px;
+    }
+
+    .pulse-card {
+        bottom: 80px;
+    }
+
+    /* Тренировки */
+
+    .training .container {
+        padding: 63px 0 100px;
+    }
+
+    .training-cards {
+        gap: 24px;
+        margin-top: 32px;
+    }
+
+    .training-card {
+        height: min(36vw, 476px);
+        padding: 25px;
+    }
+
+    .card-content strong {
+        font-size: min(3vw, 43px);
+    }
+
+    .card-content small {
+        font-size: 15px;
+    }
+
+    .card-arrow {
+        width: 46px;
+        height: 46px;
+
+        right: 23px;
+        bottom: 48px;
+
+        font-size: 25px;
+    }
+
+    /* Приложение */
+
+    .application {
+        padding: 84px 0;
+    }
+
+    .application-content {
+        grid-template-columns: 46% 46%;
+    }
+
+    .application h2 {
+        font-size: 62px;
+    }
+
+    .advantage {
+        min-height: 103px;
+    }
+
+    .advantage h3 {
+        font-size: 23px;
+    }
+
+    .advantage p {
+        font-size: 17px;
+    }
+
+    /* Вопросы */
+
+    .faq {
+        padding: 86px 0;
+    }
+
+    .faq-content {
+        grid-template-columns: 42% 1fr;
+        gap: 3%;
+    }
+
+    .faq-title h2 {
+        font-size: min(3.55vw, 51px);
+    }
+
+    .faq-item summary {
+        padding: 19px 0;
+        font-size: 22px;
+    }
+
+    .faq-item p {
+        font-size: 17px;
+    }
+
+    /* Скачивание */
+
+    .download {
+        padding: 78px 0;
+    }
+
+    .download-content {
+        grid-template-columns: 1fr 406px;
+    }
+
+    .download h2 {
+        font-size: min(5.56vw, 80px);
+    }
+
+    .download p {
+        font-size: 18px;
+    }
+
+    .store-button {
+        min-height: 64px;
+        padding: 0 22px;
+        font-size: 18px;
+    }
+
+    .footer .logo {
+        font-size: 19px;
+    }
+}
+
+
+/* =========================================
+   ОТКЛЮЧЕНИЕ АНИМАЦИЙ ПО НАСТРОЙКАМ ОС
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* Анимация карточки пульса */
+
+.pulse-card {
+    --beat: 405ms;
+
+    background: rgba(29, 31, 32, 0.85);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Бьющееся сердце */
+
+.heart {
+    display: inline-block;
+
+    color: #c0ff3d;
+
+    transform-origin: center;
+
+    animation: heartbeat var(--beat) ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+        text-shadow: none;
+    }
+
+    20% {
+        transform: scale(1.3);
+        text-shadow: 0 0 12px #c0ff3d;
+    }
+
+    40% {
+        transform: scale(1);
+    }
+
+    60% {
+        transform: scale(1.15);
+        text-shadow: 0 0 6px #c0ff3d;
+    }
+
+    80% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* Значение пульса */
+
+#pulse-value {
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s ease;
+}
+
+
+/* Анимированная кардиограмма */
+
+.pulse-graph {
+    display: block;
+
+    position: static;
+
+    width: 48px;
+    height: 28px;
+
+    overflow: hidden;
+}
+
+.pulse-line {
+    fill: none;
+
+    stroke: #c0ff3d;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter: drop-shadow(0 0 3px #c0ff3d);
+
+    animation: pulseMove var(--beat) linear infinite;
+}
+
+@keyframes pulseMove {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100px);
+    }
+
+}
+
+
+/* Планшет и компьютер */
+
+@media (min-width: 768px) {
+
+    .pulse-graph {
+        position: absolute;
+
+        top: 40px;
+        right: 12px;
+
+        width: 84px;
+        height: 48px;
+    }
+
+}
+
+
+/* Отключение анимации по настройкам устройства */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .heart,
+    .pulse-line {
+        animation: none;
+    }
+
+}
+
+/* Фотографии карточек тренировок */
+
+.card,
+.training-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Общие настройки фотографий */
+
+.card::before,
+.training-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: transform 0.5s ease;
+}
+
+/* Силовые — гантели */
+
+.card:nth-child(1)::before,
+.strength::before {
+    background-image:
+        linear-gradient(
+            to bottom,
+            transparent 40%,
+            rgba(0, 0, 0, 0.95)
+        ),
+        url("img/fc1103af-8246-477f-9f48-367857f2be82.png");
+}
+
+/* Бокс — удар по груше */
+
+.card:nth-child(2)::before,
+.boxing::before {
+    background-image:
+        linear-gradient(
+            to bottom,
+            transparent 40%,
+            rgba(0, 0, 0, 0.95)
+        ),
+        url("img/47d63f16-4865-4e83-a99c-ce03a3829051.png");
+}
+
+/* Растяжка — медитация */
+
+.card:nth-child(3)::before,
+.stretch::before {
+    background-image:
+        linear-gradient(
+            to bottom,
+            transparent 40%,
+            rgba(0, 0, 0, 0.95)
+        ),
+        url("img/f020cf25-021f-4121-81a7-0b6942acf247.png");
+}
+
+/* Убираем повторное затемнение */
+
+.training-card::after {
+    background: none;
+}
+
+/* Анимация при наведении */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .card:hover::before,
+    .training-card:hover::before {
+        transform: scale(1.08);
+    }
+
+}
